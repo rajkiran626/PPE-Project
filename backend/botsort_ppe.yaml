@@ -1,0 +1,27 @@
+# BoT-SORT config tuned for construction site PPE monitoring
+# Accuracy-first: slow workers, static camera, occlusion-heavy scene
+
+tracker_type: botsort
+
+# Detection thresholds
+track_high_thresh: 0.50     # First-stage match — only confident detections start/update tracks
+track_low_thresh: 0.10      # Second-stage — allows recovery of briefly lost tracks
+new_track_thresh: 0.60      # High bar to START a new track — suppresses ghost tracks
+
+# Buffer: 90 frames = ~3s at 30fps. Keeps track alive through full occlusion events
+track_buffer: 90
+
+# Match threshold: how similar a detection must be to an existing track
+match_thresh: 0.75
+fuse_score: True
+
+# Camera motion compensation — use sparseOptFlow for static/near-static cameras
+# Set to 'none' if camera is truly fixed (saves compute)
+gmc_method: sparseOptFlow
+
+# ReID: use YOLO's native features for appearance matching across occlusions
+# This is what prevents the same person getting a new ID after being blocked
+proximity_thresh: 0.5
+appearance_thresh: 0.8
+with_reid: True
+model: auto

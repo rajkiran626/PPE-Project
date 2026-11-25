@@ -1,0 +1,31 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+.pytest_cache/
+.mypy_cache/
+
+# Backend environment and generated runtime data
+backend/.env
+backend/storage/sessions/*
+backend/storage/uploads/*
+!backend/storage/sessions/.gitkeep
+!backend/storage/uploads/.gitkeep
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Keep only the active inference model
+backend/models/*.pt
+!backend/models/100-epoch-imgsz-large-trained.pt
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
