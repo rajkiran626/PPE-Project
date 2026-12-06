@@ -111,3 +111,4 @@ cd /home/lsn/POCs/ppe-monitor-prod
 PYTHONPATH="$PWD" backend/.venv/bin/python -m compileall -q backend
 curl http://localhost:8000/health
 ```
+# PPE-Project
